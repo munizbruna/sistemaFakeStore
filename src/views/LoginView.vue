@@ -27,6 +27,7 @@ const realizarLogin = async () =>{
         }
         const dados = await resposta.json();
         token.value = dados.token;
+        localStorage.setItem('token', dados.token)
     }catch (erro){
         if (erro instanceof Error){
             erroLogin.value = erro.message;
